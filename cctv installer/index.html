@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VR View | CCTV Camera Setup</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#000;color:#fff}
+
+/* HEADER */
+header{
+  background:#000;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+.logo{color:#00ffcc;font-size:22px;font-weight:bold}
+nav{display:flex;gap:18px}
+nav a{color:#fff;text-decoration:none;cursor:pointer}
+.menu{display:none;font-size:26px;color:#00ffcc;cursor:pointer}
+
+/* ADMIN BAR */
+#adminBar{
+  display:none;
+  background:#111;
+  padding:10px;
+  text-align:center;
+}
+#adminBar button{
+  padding:6px 15px;
+  margin:0 5px;
+  border:none;
+  border-radius:4px;
+  cursor:pointer;
+}
+.save{background:#00ffcc;color:#000}
+.logout{background:red;color:#fff}
+
+/* HERO */
+.hero{
+  height:90vh;
+  background:
+  linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),
+  url("https://images.unsplash.com/photo-1581090700227-1e37b190418e");
+  background-size:cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  animation:bgSlide 20s infinite alternate;
+}
+@keyframes bgSlide{
+  from{background-position:top}
+  to{background-position:bottom}
+}
+.hero h1{font-size:38px}
+.hero p{margin:15px 0}
+.hero a{
+  display:inline-block;
+  margin:10px;
+  padding:12px 22px;
+  background:#00ffcc;
+  color:#000;
+  text-decoration:none;
+  border-radius:5px;
+  font-weight:bold;
+}
+
+/* SECTIONS */
+section{
+  padding:50px 20px;
+  max-width:1100px;
+  margin:auto;
+  opacity:0;
+  transform:translateY(40px);
+  transition:.5s;
+}
+section.active{
+  opacity:1;
+  transform:translateY(0);
+}
+h2{text-align:center;color:#00ffcc;margin-bottom:30px}
+
+/* SERVICES */
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.card{
+  background:#111;
+  padding:25px;
+  border-radius:8px;
+  text-align:center;
+}
+
+/* PROJECTS */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.project-card{
+  position:relative;
+  overflow:hidden;
+  border-radius:8px;
+}
+.project-card img{width:100%}
+.project-info{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#00ffcc;
+  font-size:18px;
+  transform:translateY(100%);
+  transition:.4s;
+}
+.project-card:hover .project-info{
+  transform:translateY(0);
+}
+
+/* CONTACT */
+.contact{text-align:center}
+.contact a{color:#00ffcc;text-decoration:none}
+
+/* ADMIN EDIT */
+.editable[contenteditable="true"]{
+  border:1px dashed #00ffcc;
+  padding:5px;
+}
+
+/* UPLOAD */
+#imgUpload{
+  display:none;
+  text-align:center;
+  margin-top:20px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{
+    display:none;
+    position:absolute;
+    top:60px;
+    left:0;
+    width:100%;
+    background:#000;
+    flex-direction:column;
+    text-align:center;
+  }
+  nav.show{display:flex}
+  nav a{padding:12px;border-bottom:1px solid #222}
+  .menu{display:block}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VR View</div>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+  <nav id="nav">
+    <a onmouseover="showTab('home')" onclick="scrollTo('home')">Home</a>
+    <a onmouseover="showTab('about')" onclick="scrollTo('about')">About</a>
+    <a onmouseover="showTab('services')" onclick="scrollTo('services')">Services</a>
+    <a onmouseover="showTab('projects')" onclick="scrollTo('projects')">Projects</a>
+    <a onmouseover="showTab('contact')" onclick="scrollTo('contact')">Contact</a>
+    <a onclick="adminLogin()" style="color:#00ffcc">Admin</a>
+  </nav>
+</header>
+
+<div id="adminBar">
+  Admin Mode ON
+  <button class="save" onclick="saveContent()">Save</button>
+  <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<!-- HERO -->
+<div class="hero active" id="home">
+  <div>
+    <h1 class="editable">Professional CCTV Camera Installation</h1>
+    <p class="editable">Secure your Home, Shop & Office</p>
+    <a href="https://wa.me/919794829836" target="_blank">WhatsApp</a>
+    <a href="tel:9794829836">Call Now</a>
+  </div>
+</div>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p class="editable" style="text-align:center">
+    VR View provides CCTV installation services in Dibiyapur, Auraiya.
+  </p>
+</section>
+
+<section id="services">
+  <h2>Services</h2>
+  <div class="services">
+    <div class="card editable"><h3>1 Camera Setup</h3></div>
+    <div class="card editable"><h3>3 Camera Setup</h3></div>
+    <div class="card editable"><h3>4 Camera Setup</h3></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Our Projects</h2>
+  <div class="projects" id="projectList"></div>
+  <div id="imgUpload">
+    <input type="file" accept="image/*" onchange="addProjectImage(event)">
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+  <p class="editable">📍 Dibiyapur, Auraiya</p>
+  <p>📞 <a href="tel:9794829836">9794829836</a></p>
+</section>
+
+<footer style="text-align:center;padding:15px">
+© 2025 VR View
+</footer>
+
+<script>
+function toggleMenu(){
+  nav.classList.toggle("show");
+}
+function scrollTo(id){
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+  nav.classList.remove("show");
+}
+function showTab(id){
+  document.querySelectorAll("section,.hero").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* ADMIN */
+function adminLogin(){
+  let pass=prompt("Enter Admin Password");
+  if(pass==="1234"){
+    adminBar.style.display="block";
+    imgUpload.style.display="block";
+    document.querySelectorAll(".editable").forEach(e=>e.contentEditable="true");
+  }else alert("Wrong Password");
+}
+function logout(){
+  saveContent();
+  adminBar.style.display="none";
+  imgUpload.style.display="none";
+  document.querySelectorAll(".editable").forEach(e=>e.contentEditable="false");
+}
+
+/* TEXT SAVE */
+function saveContent(){
+  document.querySelectorAll(".editable").forEach((el,i)=>{
+    localStorage.setItem("text_"+i,el.innerHTML);
+  });
+}
+function loadContent(){
+  document.querySelectorAll(".editable").forEach((el,i)=>{
+    let d=localStorage.getItem("text_"+i);
+    if(d) el.innerHTML=d;
+  });
+}
+
+/* PROJECT IMAGE SAVE */
+function loadProjects(){
+  let data=JSON.parse(localStorage.getItem("projects"))||[];
+  projectList.innerHTML="";
+  data.forEach(img=>{
+    projectList.innerHTML+=`
+      <div class="project-card">
+        <img src="${img}">
+        <div class="project-info">CCTV Installed</div>
+      </div>`;
+  });
+}
+function addProjectImage(e){
+  let reader=new FileReader();
+  reader.onload=()=>{
+    let data=JSON.parse(localStorage.getItem("projects"))||[];
+    data.push(reader.result);
+    localStorage.setItem("projects",JSON.stringify(data));
+    loadProjects();
+  }
+  reader.readAsDataURL(e.target.files[0]);
+}
+
+window.onload=()=>{
+  loadContent();
+  loadProjects();
+}
+</script>
+
+</body>
+</html>
